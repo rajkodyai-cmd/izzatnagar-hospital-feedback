@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%2314365d%22/><path d=%22M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z%22 fill=%22white%22/></svg>">
+  <title>Patient Feedback | Divisional Railway Hospital, Izzatnagar</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #14365d;
+      --navy-deep: #102b4b;
+      --blue: #2463a5;
+      --blue-soft: #eaf2fb;
+      --ink: #17283e;
+      --muted: #6f7f92;
+      --line: #e5eaf0;
+      --surface: #fff;
+      --canvas: #f5f7fb;
+      --green: #237b61;
+      --amber: #a96a19;
+      --red: #b94b4b;
+      --shadow: 0 8px 26px rgb(23 45 74 / 5%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .app-shell { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 252px; flex: 0 0 252px; display: flex; flex-direction: column;
+      padding: 27px 17px 18px; color: #e9f2fc; background: var(--navy-deep);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; padding: 0 9px 26px; }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px;
+      background: #e8f1fb; color: var(--navy); font-size: 19px; font-weight: 800;
+    }
+    .brand-name { font-size: 13px; font-weight: 730; line-height: 1.45; }
+    .brand-name span { display: block; color: #a9bfd8; font-size: 11px; font-weight: 500; }
+    .nav-label { padding: 14px 11px 9px; color: #89a1bc; font-size: 10px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    .nav-item {
+      display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 12px;
+      border: 0; border-radius: 9px; color: #bfd0e3; background: transparent; text-align: left; font-size: 13px;
+    }
+    .nav-item.active { background: #244a73; color: #fff; font-weight: 650; }
+    .nav-item .icon { width: 19px; text-align: center; font-size: 16px; }
+    .side-note { margin-top: auto; padding: 14px 12px; border: 1px solid #335274; border-radius: 10px; color: #bbccde; font-size: 11px; line-height: 1.55; }
+    .side-note strong { display: block; margin-bottom: 4px; color: #f1f6fc; font-size: 11px; }
+    .main { width: min(100% - 252px, 1440px); margin: 0 auto; padding: 28px 36px 45px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-bottom: 28px; }
+    .crumb { color: var(--muted); font-size: 12px; }
+    .crumb b { color: var(--ink); font-weight: 650; }
+    .top-actions { display: flex; gap: 10px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 39px;
+      padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff;
+      color: #35475c; font-size: 12px; font-weight: 650; transition: .15s ease;
+    }
+    .button:hover { border-color: #b9c9dc; transform: translateY(-1px); }
+    .button.primary { border-color: var(--navy); background: var(--navy); color: #fff; }
+    .button.primary:hover { background: #1d4b7b; }
+    .button:focus-visible, .nav-item:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid #93b9e5; outline-offset: 2px;
+    }
+    .heading-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 21px; }
+    h1 { margin: 0 0 6px; color: #172d48; font-size: clamp(23px, 3vw, 29px); letter-spacing: -.035em; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 13px; }
+    .date-label { color: var(--muted); font-size: 11px; }
+    .date-label strong { display: block; margin-top: 5px; color: #394b60; font-size: 12px; font-weight: 650; }
+    .notice {
+      display: flex; align-items: flex-start; gap: 10px; margin-bottom: 20px; padding: 12px 14px;
+      border: 1px solid #dce8f4; border-radius: 9px; background: #f0f6fc; color: #49627c; font-size: 11px; line-height: 1.5;
+    }
+    .notice .notice-icon { color: var(--blue); font-size: 15px; }
+    .notice strong { color: #2e4d6e; }
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 17px; }
+    .metric, .panel { border: 1px solid var(--line); border-radius: 11px; background: var(--surface); box-shadow: var(--shadow); }
+    .metric { min-height: 117px; padding: 17px 18px; }
+    .metric-top { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 11px; }
+    .metric-icon { width: 29px; height: 29px; display: grid; place-items: center; border-radius: 8px; background: var(--blue-soft); color: var(--blue); font-size: 14px; }
+    .metric-number { margin-top: 14px; color: #182b44; font-size: 27px; font-weight: 740; letter-spacing: -.04em; }
+    .metric-foot { margin-top: 3px; color: #8793a1; font-size: 10px; }
+    .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(270px, .9fr); gap: 16px; margin-bottom: 17px; }
+    .panel { padding: 18px 19px; }
+    .panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .panel-heading h2 { margin: 0; font-size: 14px; font-weight: 720; letter-spacing: -.01em; }
+    .panel-heading p { margin: 5px 0 0; color: var(--muted); font-size: 10px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 9px; }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    .chart { display: grid; gap: 13px; }
+    .chart-row { display: grid; grid-template-columns: minmax(115px, 1.25fr) minmax(75px, 2fr) 28px; align-items: center; gap: 11px; }
+    .chart-label { overflow: hidden; color: #516175; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+    .track { height: 8px; overflow: hidden; border-radius: 9px; background: #eef1f5; }
+    .bar { height: 100%; min-width: 0; border-radius: inherit; background: var(--blue); transition: width .3s ease; }
+    .chart-value { color: #344960; font-size: 10px; font-weight: 700; text-align: right; }
+    .empty-chart { padding: 20px 10px; color: #8793a1; font-size: 11px; text-align: center; }
+    .sentiment { display: flex; align-items: center; gap: 17px; margin: 4px 0 21px; }
+    .ring { --progress: 0deg; width: 102px; height: 102px; flex: 0 0 102px; display: grid; place-items: center; border-radius: 50%; background: conic-gradient(var(--blue) var(--progress), #eaf0f5 0); }
+    .ring-inner { width: 78px; height: 78px; display: grid; align-content: center; justify-items: center; border-radius: 50%; background: #fff; }
+    .ring-inner strong { font-size: 23px; letter-spacing: -.04em; }
+    .ring-inner span { color: var(--muted); font-size: 9px; }
+    .sentiment-copy strong { display: block; margin-bottom: 5px; font-size: 12px; }
+    .sentiment-copy span { color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .rating-legend { display: grid; gap: 10px; }
+    .rating-item { display: grid; grid-template-columns: 90px 1fr 22px; align-items: center; gap: 8px; color: #607084; font-size: 10px; }
+    .rating-item .track { height: 6px; }
+    .rating-item .bar.excellent { background: #3b8c70; }
+    .rating-item .bar.good { background: #75ad90; }
+    .rating-item .bar.satisfactory { background: #e2a543; }
+    .rating-item .bar.improve { background: #d37872; }
+    .rating-item b { color: #42556b; text-align: right; }
+    .table-panel { padding: 0; overflow: hidden; }
+    .table-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 17px 19px; }
+    .table-head h2 { margin: 0; font-size: 14px; }
+    .table-controls { display: flex; gap: 8px; }
+    .search, .filter {
+      min-height: 34px; padding: 0 10px; border: 1px solid var(--line); border-radius: 7px;
+      background: #fff; color: #47596d; font-size: 10px;
+    }
+    .search { width: 180px; }
+    .filter { min-width: 125px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; }
+    thead { background: #f8fafc; }
+    th { padding: 10px 19px; border-top: 1px solid #eef1f4; border-bottom: 1px solid #eef1f4; color: #8090a1; font-size: 9px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    td { padding: 12px 19px; border-bottom: 1px solid #f0f2f5; color: #526276; font-size: 10px; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .patient { color: #263a52; font-weight: 680; }
+    .patient small { display: block; margin-top: 3px; color: #8793a1; font-size: 9px; font-weight: 450; }
+    .badge { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; border-radius: 20px; font-size: 9px; font-weight: 650; }
+    .badge.excellent { background: #eaf5ef; color: #267150; }
+    .badge.good { background: #edf5f0; color: #47765e; }
+    .badge.satisfactory { background: #fbf3e5; color: #9a6b22; }
+    .badge.improve { background: #faecea; color: #a54f49; }
+    .badge.neutral { background: #eef2f6; color: #607084; }
+    .empty-row { padding: 39px 20px; color: #758498; text-align: center; white-space: normal; }
+    .empty-row strong { display: block; margin-bottom: 5px; color: #46596f; font-size: 12px; }
+    .empty-row span { font-size: 10px; }
+    .table-foot { padding: 12px 19px; border-top: 1px solid #eef1f4; color: #8793a1; font-size: 9px; }
+    .toast { position: fixed; right: 24px; bottom: 24px; z-index: 20; max-width: min(360px, calc(100vw - 32px)); padding: 12px 16px; border-radius: 9px; background: #193956; color: #fff; box-shadow: 0 8px 26px #152b4433; font-size: 12px; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 20px; background: rgb(17 33 51 / 47%); }
+    .modal { width: min(780px, 100%); max-height: min(90vh, 920px); overflow: auto; border-radius: 14px; background: white; box-shadow: 0 18px 70px #102b4b55; }
+    .modal-head { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; padding: 17px 21px; border-bottom: 1px solid var(--line); background: #fff; }
+    .modal-head h2 { margin: 0; font-size: 16px; }
+    .close-button { width: 32px; height: 32px; border: 0; border-radius: 7px; background: #f2f5f8; color: #526276; font-size: 19px; }
+    .form { padding: 18px 21px 21px; }
+    .form-section { margin: 0 0 19px; padding: 0; border: 0; }
+    .form-section legend { width: 100%; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); color: var(--navy); font-size: 12px; font-weight: 730; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .field { display: grid; gap: 5px; color: #53647a; font-size: 10px; }
+    .field input, .field select, .field textarea { width: 100%; min-height: 36px; padding: 8px 10px; border: 1px solid #dfe5ec; border-radius: 7px; background: #fff; color: var(--ink); font-size: 11px; }
+    .field textarea { min-height: 66px; resize: vertical; }
+    .field.full { grid-column: 1 / -1; }
+    .ratings { display: grid; gap: 8px; }
+    .rating-row { display: grid; grid-template-columns: minmax(180px, 1fr) repeat(4, 76px); align-items: center; gap: 5px; padding: 8px 9px; border: 1px solid #edf0f3; border-radius: 7px; color: #4b5c70; font-size: 10px; }
+    .rating-row .criteria-en { display: block; margin-top: 2px; color: #8995a2; font-size: 9px; }
+    .rating-row label { display: flex; align-items: center; justify-content: center; gap: 4px; color: #68788a; font-size: 9px; }
+    .rating-row input { accent-color: var(--blue); }
+    .rating-caption { display: grid; grid-template-columns: minmax(180px, 1fr) repeat(4, 76px); gap: 5px; padding: 0 9px; color: #8390a0; text-align: center; font-size: 8px; }
+    .rating-caption span:first-child { text-align: left; }
+    .form-actions { display: flex; justify-content: flex-end; gap: 9px; padding-top: 14px; border-top: 1px solid var(--line); }
+    [hidden] { display: none !important; }
+    @media (max-width: 980px) {
+      .sidebar { width: 210px; flex-basis: 210px; }
+      .main { width: calc(100% - 210px); padding: 24px 23px 36px; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dashboard-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .sidebar { width: 58px; flex-basis: 58px; align-items: center; padding: 18px 7px; }
+      .brand { padding: 0 0 22px; }
+      .brand-name, .nav-label, .nav-item .nav-text, .side-note { display: none; }
+      .nav-item { width: 42px; height: 42px; justify-content: center; padding: 0; }
+      .nav-item .icon { font-size: 18px; }
+      .main { width: calc(100% - 58px); padding: 20px 13px 30px; }
+      .topbar { margin-bottom: 22px; }
+      .top-actions .button:not(.primary) { display: none; }
+      .heading-row { align-items: flex-start; }
+      .date-label { display: none; }
+      .metrics { gap: 9px; }
+      .metric { min-height: 102px; padding: 12px; }
+      .metric-number { font-size: 23px; }
+      .panel { padding: 15px 13px; }
+      .chart-row { grid-template-columns: minmax(95px, 1.2fr) minmax(50px, 2fr) 25px; gap: 7px; }
+      .table-head { align-items: flex-start; flex-direction: column; padding: 15px 13px; }
+      .table-controls { width: 100%; }
+      .search { flex: 1; min-width: 0; }
+      th, td { padding-right: 12px; padding-left: 12px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .rating-caption, .rating-row { grid-template-columns: minmax(110px, 1fr) repeat(4, 43px); }
+      .rating-caption { font-size: 7px; }
+      .rating-row { gap: 2px; padding: 7px 5px; font-size: 9px; }
+      .rating-row label { flex-direction: column; gap: 2px; font-size: 7px; }
+      .rating-row input { margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">✚</div>
+        <div class="brand-name">NER Hospital<span>Patient Experience</span></div>
+      </div>
+      <div class="nav-label">Workspace</div>
+      <button class="nav-item active" type="button" aria-current="page"><span class="icon">▦</span><span class="nav-text">Dashboard</span></button>
+      <button class="nav-item" type="button" id="navFeedback"><span class="icon">☷</span><span class="nav-text">Feedback</span></button>
+      <div class="nav-label">Hospital</div>
+      <button class="nav-item" type="button" id="navServices"><span class="icon">♡</span><span class="nav-text">Service ratings</span></button>
+      <div class="side-note"><strong>Divisional Railway Hospital</strong>इज्जतनगर · Izzatnagar<br>North Eastern Railway</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="crumb">Workspace <span aria-hidden="true">/</span> <b>Dashboard</b></div>
+        <div class="top-actions">
+          <button class="button" id="exportButton" type="button" aria-label="Export feedback as CSV">⇩ <span>Export CSV</span></button>
+          <button class="button primary" id="addFeedbackButton" type="button">＋ <span>Add feedback</span></button>
+        </div>
+      </header>
+
+      <div class="heading-row">
+        <div>
+          <h1>Patient feedback dashboard</h1>
+          <p class="subtitle">रोगी प्रतिक्रिया · Divisional Railway Hospital, Izzatnagar</p>
+        </div>
+        <div class="date-label">TODAY<strong id="todayDate"></strong></div>
+      </div>
+
+      <div class="notice" role="note">
+        <span class="notice-icon" aria-hidden="true">ⓘ</span>
+        <span><strong>Private to this browser.</strong> Feedback is saved locally on this device. No patient data is sent to a server. Start by adding a response or import feedback through CSV.</span>
+      </div>
+
+      <section class="metrics" aria-label="Feedback summary">
+        <article class="metric">
+          <div class="metric-top"><span>Total responses</span><span class="metric-icon">☷</span></div>
+          <div class="metric-number" id="totalMetric">0</div><div class="metric-foot">All recorded feedback</div>
+        </article>
+        <article class="metric">
+          <div class="metric-top"><span>Overall satisfaction</span><span class="metric-icon">☆</span></div>
+          <div class="metric-number" id="satisfactionMetric">—</div><div class="metric-foot">Average across all service ratings</div>
+        </article>
+        <article class="metric">
+          <div class="metric-top"><span>Needs attention</span><span class="metric-icon">⌁</span></div>
+          <div class="metric-number" id="attentionMetric">0</div><div class="metric-foot">Ratings marked for improvement</div>
+        </article>
+        <article class="metric">
+          <div class="metric-top"><span>This month</span><span class="metric-icon">▦</span></div>
+          <div class="metric-number" id="monthMetric">0</div><div class="metric-foot">Responses received this month</div>
+        </article>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel" id="servicePanel">
+          <div class="panel-heading">
+            <div><h2>Service evaluation</h2><p>Average rating across 10 hospital services · out of 4</p></div>
+            <div class="legend" aria-label="Rating scale"><span><i class="dot" style="background:#3b8c70"></i>Excellent</span><span><i class="dot" style="background:#75ad90"></i>Good</span><span><i class="dot" style="background:#e2a543"></i>Satisfactory</span><span><i class="dot" style="background:#d37872"></i>Improve</span></div>
+          </div>
+          <div class="chart" id="serviceChart"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading"><div><h2>Patient experience</h2><p>Overall hospital experience ratings</p></div></div>
+          <div class="sentiment">
+            <div class="ring" id="satisfactionRing"><div class="ring-inner"><strong id="positivePercent">—</strong><span>positive</span></div></div>
+            <div class="sentiment-copy"><strong id="sentimentTitle">No feedback yet</strong><span id="sentimentCopy">Overall experience will appear here after feedback is recorded.</span></div>
+          </div>
+          <div class="rating-legend" id="ratingLegend"></div>
+        </article>
+      </section>
+
+      <section class="panel table-panel" id="feedbackPanel">
+        <div class="table-head">
+          <h2>Recent feedback <span id="feedbackCount" style="color:#8793a1;font-size:10px;font-weight:500"></span></h2>
+          <div class="table-controls">
+            <input class="search" type="search" id="searchInput" placeholder="Search feedback..." aria-label="Search feedback">
+            <select class="filter" id="ratingFilter" aria-label="Filter by rating">
+              <option value="">All ratings</option>
+              <option value="4">Excellent</option>
+              <option value="3">Good</option>
+              <option value="2">Satisfactory</option>
+              <option value="1">Needs improvement</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Patient / OPD-IPD</th><th>Date</th><th>Department / ward</th><th>Overall experience</th><th>Comment</th></tr></thead>
+            <tbody id="feedbackRows"></tbody>
+          </table>
+        </div>
+        <div class="table-foot" id="tableFoot">Feedback is stored only in this browser.</div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><h2 id="modalTitle">Add patient feedback <span style="color:#78889a;font-size:11px;font-weight:500">/ रोगी प्रतिक्रिया दर्ज करें</span></h2><button class="close-button" id="closeModal" type="button" aria-label="Close">×</button></div>
+      <form class="form" id="feedbackForm">
+        <fieldset class="form-section">
+          <legend>General details · सामान्य विवरण</legend>
+          <div class="form-grid">
+            <label class="field">Patient name <input name="name" autocomplete="off" placeholder="Optional"></label>
+            <label class="field">OPD / IPD number <input name="visitNo" autocomplete="off" placeholder="Optional"></label>
+            <label class="field">Age / gender <input name="ageGender" autocomplete="off" placeholder="Optional"></label>
+            <label class="field">UMID / medical card no. <input name="cardNo" autocomplete="off" placeholder="Optional"></label>
+            <label class="field">Employee name & designation <input name="employee" autocomplete="off" placeholder="Optional"></label>
+            <label class="field">Mobile number <input name="mobile" type="tel" autocomplete="off" placeholder="Optional"></label>
+            <label class="field">Department / ward <input name="department" autocomplete="off" placeholder="Optional"></label>
+            <label class="field">Feedback date <input name="date" type="date" required></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend>Service evaluation · सेवाओं का मूल्यांकन</legend>
+          <div class="rating-caption" aria-hidden="true"><span>Service / सेवा</span><span>Excellent</span><span>Good</span><span>Satisfactory</span><span>Improve</span></div>
+          <div class="ratings" id="ratingsFields"></div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend>Comments & suggestions · टिप्पणी एवं सुझाव</legend>
+          <div class="form-grid">
+            <label class="field full">Problems during treatment <span style="color:#8290a0">(Optional)</span><textarea name="problem" placeholder="Describe any issue the patient experienced"></textarea></label>
+            <label class="field full">Suggestions for improvement <span style="color:#8290a0">(Optional)</span><textarea name="suggestion" placeholder="Share suggestions to improve hospital services"></textarea></label>
+          </div>
+        </fieldset>
+        <div class="form-actions"><button class="button" id="cancelModal" type="button">Cancel</button><button class="button primary" type="submit">Save feedback</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script>
+    (() => {
+      "use strict";
+      const STORAGE_KEY = "izzatnagar-hospital-feedback-v1";
+      const scale = [
+        { value: 4, name: "Excellent", cls: "excellent" },
+        { value: 3, name: "Good", cls: "good" },
+        { value: 2, name: "Satisfactory", cls: "satisfactory" },
+        { value: 1, name: "Needs improvement", cls: "improve" }
+      ];
+      const services = [
+        { key: "registration", en: "Registration & reception", hi: "पंजीकरण एवं रिसेप्शन" },
+        { key: "doctors", en: "Doctors & consultation", hi: "चिकित्सक एवं परामर्श" },
+        { key: "nursing", en: "Nursing staff", hi: "नर्सिंग स्टाफ" },
+        { key: "support", en: "Paramedical & support staff", hi: "पैरामेडिकल एवं सहायक कर्मचारी" },
+        { key: "pharmacy", en: "Pharmacy & medicines", hi: "फार्मेसी एवं दवाइयाँ" },
+        { key: "diagnostics", en: "Lab & diagnostics", hi: "पैथोलॉजी एवं जाँच" },
+        { key: "cleanliness", en: "Cleanliness & hygiene", hi: "साफ-सफाई एवं स्वच्छता" },
+        { key: "water", en: "Drinking water & seating", hi: "पेयजल एवं बैठने की व्यवस्था" },
+        { key: "food", en: "Food quality (inpatients)", hi: "भोजन की गुणवत्ता (भर्ती मरीज)" },
+        { key: "overall", en: "Overall hospital experience", hi: "समग्र अस्पताल अनुभव" }
+      ];
+      const $ = (selector) => document.querySelector(selector);
+      const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[char]);
+      const localDate = (date) => {
+        const d = new Date(date);
+        return Number.isNaN(d.getTime()) ? "" : d.toLocaleDateString(undefined, { day: "2-digit", month: "short", year: "numeric" });
+      };
+      const todayIso = () => {
+        const now = new Date();
+        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      };
+      let feedback = [];
+      try {
+        const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        if (Array.isArray(stored)) feedback = stored.filter((entry) => entry && typeof entry === "object" && entry.ratings && typeof entry.ratings === "object");
+      } catch (error) {
+        console.error("Could not read locally saved feedback.", error);
+        showToast("Saved feedback could not be read from this browser.");
+      }
+
+      $("#todayDate").textContent = new Date().toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+      $("#feedbackForm [name=date]").value = todayIso();
+      $("#ratingsFields").innerHTML = services.map((service) => `
+        <div class="rating-row">
+          <div>${escapeHtml(service.hi)}<span class="criteria-en">${escapeHtml(service.en)}</span></div>
+          ${scale.map((rating) => `<label title="${rating.name}"><input type="radio" name="rating-${service.key}" value="${rating.value}" ${service.key === "overall" && rating.value === 4 ? "required" : ""}><span>${rating.value}</span></label>`).join("")}
+        </div>`).join("");
+
+      function average(values) {
+        return values.length ? values.reduce((total, value) => total + value, 0) / values.length : null;
+      }
+      function ratingName(value) {
+        const item = scale.find((rating) => rating.value === Number(value));
+        return item ? item.name : "Not rated";
+      }
+      function ratingClass(value) {
+        const item = scale.find((rating) => rating.value === Number(value));
+        return item ? item.cls : "neutral";
+      }
+      function showToast(message) {
+        const toast = $("#toast");
+        toast.textContent = message;
+        toast.hidden = false;
+        clearTimeout(showToast.timeout);
+        showToast.timeout = setTimeout(() => { toast.hidden = true; }, 3200);
+      }
+      function persist() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(feedback));
+          return true;
+        } catch (error) {
+          console.error("Could not save feedback locally.", error);
+          showToast("Could not save feedback. Check browser storage availability.");
+          return false;
+        }
+      }
+      function render() {
+        $("#totalMetric").textContent = feedback.length;
+        const allRatings = feedback.flatMap((entry) => services.map((service) => Number(entry.ratings[service.key])).filter((value) => value >= 1 && value <= 4));
+        const overallAverage = average(allRatings);
+        $("#satisfactionMetric").textContent = overallAverage === null ? "—" : `${overallAverage.toFixed(1)} / 4`;
+        $("#attentionMetric").textContent = feedback.reduce((count, entry) => count + Object.values(entry.ratings).filter((value) => Number(value) === 1).length, 0);
+        const now = new Date();
+        $("#monthMetric").textContent = feedback.filter((entry) => {
+          const date = new Date(`${entry.date}T00:00:00`);
+          return date.getFullYear() === now.getFullYear() && date.getMonth() === now.getMonth();
+        }).length;
+
+        const chart = $("#serviceChart");
+        if (!feedback.length) {
+          chart.innerHTML = '<div class="empty-chart">Service ratings will appear here once feedback is added.</div>';
+        } else {
+          chart.innerHTML = services.map((service) => {
+            const values = feedback.map((entry) => Number(entry.ratings[service.key])).filter((value) => value >= 1 && value <= 4);
+            const avg = average(values);
+            return `<div class="chart-row"><div class="chart-label" title="${escapeHtml(service.en)}">${escapeHtml(service.en)}</div><div class="track" role="img" aria-label="${escapeHtml(service.en)} average ${avg ? avg.toFixed(1) : "not rated"} out of 4"><div class="bar" style="width:${avg ? avg / 4 * 100 : 0}%"></div></div><div class="chart-value">${avg ? avg.toFixed(1) : "—"}</div></div>`;
+          }).join("");
+        }
+
+        const ratedOverall = feedback.map((entry) => Number(entry.ratings.overall)).filter((value) => value >= 1 && value <= 4);
+        const positive = ratedOverall.length ? ratedOverall.filter((value) => value >= 3).length / ratedOverall.length * 100 : null;
+        $("#positivePercent").textContent = positive === null ? "—" : `${Math.round(positive)}%`;
+        $("#satisfactionRing").style.setProperty("--progress", `${positive || 0}%`);
+        $("#satisfactionRing").style.background = positive === null ? "#eaf0f5" : `conic-gradient(var(--blue) ${positive}%, #eaf0f5 0)`;
+        $("#sentimentTitle").textContent = positive === null ? "No feedback yet" : positive >= 80 ? "Strong patient experience" : positive >= 55 ? "Room to improve" : "Needs attention";
+        $("#sentimentCopy").textContent = positive === null ? "Overall experience will appear here after feedback is recorded." : `${Math.round(positive)}% of patients rated their overall experience good or excellent.`;
+        $("#ratingLegend").innerHTML = scale.map((rating) => {
+          const count = ratedOverall.filter((value) => value === rating.value).length;
+          const share = ratedOverall.length ? count / ratedOverall.length * 100 : 0;
+          return `<div class="rating-item"><span>${rating.name}</span><div class="track"><div class="bar ${rating.cls}" style="width:${share}%"></div></div><b>${count}</b></div>`;
+        }).join("");
+        renderTable();
+      }
+      function renderTable() {
+        const query = $("#searchInput").value.trim().toLocaleLowerCase();
+        const selectedRating = $("#ratingFilter").value;
+        const filtered = feedback.filter((entry) => {
+          const text = [entry.name, entry.visitNo, entry.department, entry.problem, entry.suggestion].join(" ").toLocaleLowerCase();
+          return (!query || text.includes(query)) && (!selectedRating || Number(entry.ratings.overall) === Number(selectedRating));
+        }).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+        $("#feedbackCount").textContent = `(${filtered.length})`;
+        $("#feedbackRows").innerHTML = filtered.length ? filtered.slice(0, 50).map((entry) => `
+          <tr>
+            <td><span class="patient">${escapeHtml(entry.name || "Anonymous")}</span><small>${escapeHtml(entry.visitNo || "No visit number")}</small></td>
+            <td>${escapeHtml(localDate(`${entry.date}T00:00:00`) || "—")}</td>
+            <td>${escapeHtml(entry.department || "—")}</td>
+            <td><span class="badge ${ratingClass(entry.ratings.overall)}">${escapeHtml(ratingName(entry.ratings.overall))}</span></td>
+            <td title="${escapeHtml(entry.problem || entry.suggestion || "")}">${escapeHtml((entry.suggestion || entry.problem || "—").slice(0, 46))}${(entry.suggestion || entry.problem || "").length > 46 ? "…" : ""}</td>
+          </tr>`).join("") : `<tr><td class="empty-row" colspan="5"><strong>${feedback.length ? "No feedback matches your search" : "No responses recorded yet"}</strong><span>${feedback.length ? "Try a different search or rating filter." : "Select “Add feedback” to enter the first patient response. No sample data is shown."}</span></td></tr>`;
+      }
+
+      const backdrop = $("#modalBackdrop");
+      function openModal() {
+        backdrop.hidden = false;
+        document.body.style.overflow = "hidden";
+        $("#feedbackForm [name=date]").value = todayIso();
+        $("#modalTitle").focus?.();
+        backdrop.querySelector("input").focus();
+      }
+      function closeModal() {
+        backdrop.hidden = true;
+        document.body.style.overflow = "";
+        $("#addFeedbackButton").focus();
+      }
+      $("#addFeedbackButton").addEventListener("click", openModal);
+      $("#navFeedback").addEventListener("click", openModal);
+      $("#closeModal").addEventListener("click", closeModal);
+      $("#cancelModal").addEventListener("click", closeModal);
+      backdrop.addEventListener("click", (event) => { if (event.target === backdrop) closeModal(); });
+      document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !backdrop.hidden) closeModal(); });
+      $("#navServices").addEventListener("click", () => $("#servicePanel").scrollIntoView({ behavior: "smooth" }));
+      $("#searchInput").addEventListener("input", renderTable);
+      $("#ratingFilter").addEventListener("change", renderTable);
+
+      $("#feedbackForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const formData = new FormData(event.currentTarget);
+        const ratings = {};
+        for (const service of services) {
+          const value = formData.get(`rating-${service.key}`);
+          if (value) ratings[service.key] = Number(value);
+        }
+        if (!ratings.overall) {
+          showToast("Please select an overall hospital experience rating.");
+          return;
+        }
+        const entry = {
+          id: globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+          date: formData.get("date"),
+          name: formData.get("name").trim(),
+          visitNo: formData.get("visitNo").trim(),
+          ageGender: formData.get("ageGender").trim(),
+          cardNo: formData.get("cardNo").trim(),
+          employee: formData.get("employee").trim(),
+          mobile: formData.get("mobile").trim(),
+          department: formData.get("department").trim(),
+          problem: formData.get("problem").trim(),
+          suggestion: formData.get("suggestion").trim(),
+          ratings
+        };
+        feedback.push(entry);
+        if (!persist()) {
+          feedback.pop();
+          return;
+        }
+        event.currentTarget.reset();
+        $("#feedbackForm [name=date]").value = todayIso();
+        closeModal();
+        render();
+        showToast("Patient feedback saved on this device.");
+      });
+
+      $("#exportButton").addEventListener("click", () => {
+        if (!feedback.length) {
+          showToast("There is no feedback to export yet.");
+          return;
+        }
+        const headers = ["Date", "Patient name", "OPD/IPD No.", "Age/Gender", "UMID/Medical card No.", "Employee name & designation", "Mobile No.", "Department/Ward", ...services.map((service) => service.en), "Problem", "Suggestion"];
+        const csvValue = (value) => `"${String(value ?? "").replace(/"/g, '""')}"`;
+        const rows = feedback.map((entry) => [
+          entry.date, entry.name, entry.visitNo, entry.ageGender, entry.cardNo, entry.employee, entry.mobile, entry.department,
+          ...services.map((service) => ratingName(entry.ratings[service.key])), entry.problem, entry.suggestion
+        ]);
+        const csv = "\uFEFF" + [headers, ...rows].map((row) => row.map(csvValue).join(",")).join("\r\n");
+        const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `izzatnagar-patient-feedback-${todayIso()}.csv`;
+        document.body.append(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+      });
+      render();
+      if (window.location.hash === "#new-feedback") openModal();
+    })();
+  </script>
+</body>
+</html>
