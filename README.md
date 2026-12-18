@@ -12,7 +12,7 @@ is connected.
 
 ## GitHub Pages
 
-The website is served from the repository root on the `main` branch. Once Pages
-is enabled, patients can open the feedback form directly at:
+Enable Pages in the repository settings and select **Deploy from a branch**,
+branch `main`, folder `/ (root)`. Patients can then open the form directly at:
 
 `https://rajkodyai-cmd.github.io/izzatnagar-hospital-feedback/#new-feedback`
